@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="kpi_board.Board">
+        <div class="o_kpi_board">
+
+            <!-- control panel: period switcher, print, export -->
+            <div class="cp">
+                <div class="cpl">
+                    <span>Dashboards</span>
+                    <span class="kb-slash">/</span>
+                    <b>KPI Board</b>
+                    <span t-if="state.data"><t t-out="state.data.currency"/></span>
+                </div>
+                <div class="cpr">
+                    <span class="seg">
+                        <button type="button"
+                                t-foreach="periods"
+                                t-as="option"
+                                t-key="option.key"
+                                t-att-class="state.period === option.key ? 'on' : ''"
+                                t-att-disabled="state.loading"
+                                t-on-click="() => this.setPeriod(option.key)"
+                                t-out="option.label"/>
+                    </span>
+                    <button type="button" class="kb-plain" t-on-click="print">Print</button>
+                    <button type="button" class="kb-plain" t-on-click="exportCsv">Export</button>
+                </div>
+            </div>
+
+            <div t-if="state.loading and !state.data" class="kb-state">Reading the books…</div>
+
+            <div t-elif="state.error" class="kb-state kb-error">
+                <b>Could not read the dashboard.</b>
+                <span t-out="state.error"/>
+            </div>
+
+            <div t-elif="state.data" t-att-class="'stage' + (state.loading ? ' kb-busy' : '')">
+
+                <div class="topline">
+                    <span>Odoo · operations desk</span>
+                    <span><t t-out="state.data.date_label"/> · <t t-out="state.data.read_at"/></span>
+                </div>
+
+                <div class="mast">
+                    <h1 t-out="state.data.company"/>
+                    <div class="r">
+                        <span dir="rtl" class="kb-arabic">لوحة مؤشرات المبيعات</span>
+                    </div>
+                </div>
+
+                <div class="lead">
+                    <div class="leadmain">
+                        <div class="kick" t-out="'Revenue · ' + state.data.period_label"/>
+                        <div class="big">
+                            <t t-out="state.data.revenue"/><span class="cur" t-out="state.data.currency"/>
+                        </div>
+                        <div class="leads">
+                            <span t-if="state.data.target"
+                                  t-out="state.data.target_pct + '% of ' + state.data.target + ' target'"/>
+                            <span t-att-class="state.data.delta.cls" t-out="state.data.delta.text"/>
+                            <span t-out="state.data.orders_today + ' orders today'"/>
+                        </div>
+                        <div class="chart">
+                            <svg t-att-viewBox="'0 0 ' + state.data.chart.width + ' ' + state.data.chart.height"
+                                 preserveAspectRatio="none">
+                                <g stroke="#e0d8c9" stroke-width="1">
+                                    <line x1="0" y1="24" x2="640" y2="24"/>
+                                    <line x1="0" y1="48" x2="640" y2="48"/>
+                                    <line x1="0" y1="72" x2="640" y2="72"/>
+                                </g>
+                                <path t-att-d="state.data.chart.area" fill="#efe7d8"/>
+                                <polyline t-att-points="state.data.chart.line"
+                                          fill="none" stroke="#171310" stroke-width="1.8"/>
+                                <circle t-att-cx="state.data.chart.peak_x"
+                                        t-att-cy="state.data.chart.peak_y"
+                                        r="3.4" fill="#8c2f1f"/>
+                                <line t-att-x1="state.data.chart.peak_x"
+                                      t-att-y1="state.data.chart.peak_y"
+                                      t-att-x2="state.data.chart.peak_x"
+                                      y2="96" stroke="#8c2f1f" stroke-width="1" stroke-dasharray="3 3"/>
+                            </svg>
+                            <div class="xlab">
+                                <span t-foreach="state.data.chart.labels"
+                                      t-as="label"
+                                      t-key="label_index"
+                                      t-out="label"/>
+                            </div>
+                            <div class="cap" t-out="state.data.caption"/>
+                        </div>
+                    </div>
+
+                    <div class="rail">
+                        <div class="fig" t-foreach="state.data.rail" t-as="fig" t-key="fig_index">
+                            <div class="l"><t t-out="fig.label"/><br/><t t-out="fig.label2"/></div>
+                            <div class="r">
+                                <div class="v" t-out="fig.value"/>
+                                <div t-att-class="'d ' + fig.note_cls" t-out="fig.note"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cols">
+                    <div class="col">
+                        <div class="ch">Top customers <span t-out="state.data.period_short"/></div>
+                        <div class="crow" t-foreach="state.data.customers" t-as="row" t-key="row.rank">
+                            <span class="n" t-out="row.rank"/>
+                            <span class="nm" t-out="row.name"/>
+                            <span class="o" t-out="row.meta"/>
+                            <span class="amt" t-out="row.amount"/>
+                        </div>
+                        <div class="crow kb-norule" t-if="state.data.customers_others">
+                            <span class="n">—</span>
+                            <span class="nm" t-out="state.data.customers_others.name"/>
+                            <span class="o" t-out="state.data.customers_others.meta"/>
+                            <span class="amt" t-out="state.data.customers_others.amount"/>
+                        </div>
+                        <div class="crow kb-total">
+                            <span class="n"></span>
+                            <span class="nm kb-total-label">All customers</span>
+                            <span class="o"></span>
+                            <span class="amt kb-total-value" t-out="state.data.customers_total"/>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="ch">Receivables aging <span>days</span></div>
+                        <div class="arow" t-foreach="state.data.aging" t-as="row" t-key="row.label">
+                            <div class="t"><span t-out="row.label"/><b t-out="row.amount"/></div>
+                            <div class="bar">
+                                <i t-att-class="row.soft ? 'soft' : ''"
+                                   t-att-style="'width:' + row.pct + '%'"/>
+                            </div>
+                        </div>
+                        <div class="arow total">
+                            <div class="t"><span>Total open</span><b t-out="state.data.aging_total"/></div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="ch">Revenue against cost <span t-out="state.data.period_short"/></div>
+                        <div class="rline"><span>Revenue</span><b t-out="state.data.rvc.revenue"/></div>
+                        <div class="rbar"><i style="width:100%"/></div>
+                        <div class="rline"><span>Expenses</span><b t-out="state.data.rvc.expenses"/></div>
+                        <div class="rbar">
+                            <i class="exp" t-att-style="'width:' + state.data.rvc.expense_pct + '%'"/>
+                        </div>
+                        <div class="kb-sub">
+                            <div class="cline" t-foreach="state.data.rvc.lines" t-as="line" t-key="line.label">
+                                <span t-out="line.label"/><b t-out="line.amount"/>
+                            </div>
+                        </div>
+                        <div class="margin">
+                            <div class="ml">Gross<br/>margin</div>
+                            <div class="mv" t-out="state.data.rvc.margin"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <span t-out="state.data.footer_left"/>
+                    <span t-out="state.data.footer_right"/>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

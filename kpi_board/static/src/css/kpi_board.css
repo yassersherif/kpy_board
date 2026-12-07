@@ -1,0 +1,220 @@
+/* KPI Board - scoped stylesheet.
+   Layout, type scale and palette come from the approved STATEMENT design.
+   Every rule is scoped under .o_kpi_board so nothing leaks into Odoo's own UI. */
+
+/* ---- design rules, taken from the approved source ---- */
+    .o_kpi_board .cp{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:#fffdf7;border-bottom:1px solid #e2dacb;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#7a7166}
+    .o_kpi_board .cpl, .o_kpi_board .cpr{display:flex;align-items:center;gap:14px}
+    .o_kpi_board .cp b{color:#171310;font-weight:600}
+    .o_kpi_board .cp .seg{display:flex;border:1px solid #d9d1c2}
+    .o_kpi_board .stage{flex:1;min-height:0;padding:20px 40px 14px;display:flex;flex-direction:column}
+    .o_kpi_board .topline{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#8b8275}
+    .o_kpi_board .mast{display:flex;align-items:flex-end;justify-content:space-between;margin-top:7px;padding-bottom:9px;border-bottom:2px solid #171310}
+    .o_kpi_board .mast h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:42px;letter-spacing:-.01em;line-height:.95}
+    .o_kpi_board .mast .r{text-align:right;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#6b6257;line-height:1.9}
+    .o_kpi_board .mast .r b{display:block;font-family:'Instrument Serif',serif;font-size:19px;letter-spacing:0;color:#171310;text-transform:none;line-height:1.3}
+    .o_kpi_board .lead{display:grid;grid-template-columns:1fr 400px;border-bottom:1px solid #d9d1c2}
+    .o_kpi_board .leadmain{padding:16px 34px 12px 0;border-right:1px solid #d9d1c2;display:flex;flex-direction:column;min-width:0}
+    .o_kpi_board .kick{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#8c2f1f;font-weight:600}
+    .o_kpi_board .big{font-family:'Instrument Serif',serif;font-size:92px;line-height:.95;letter-spacing:-.02em;margin-top:4px}
+    .o_kpi_board .big .cur{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.22em;color:#6b6257;vertical-align:24px;margin-left:12px}
+    .o_kpi_board .leads{display:flex;gap:20px;align-items:baseline;margin-top:6px;font-size:11.5px;color:#4a433a;letter-spacing:.02em}
+    .o_kpi_board .up{color:#2f6b3d;font-weight:600}
+    .o_kpi_board .chart{margin-top:auto;padding-top:10px}
+    .o_kpi_board .chart svg{display:block;width:100%;height:96px}
+    .o_kpi_board .xlab{display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:.14em;color:#8b8275;margin-top:5px;text-transform:uppercase}
+    .o_kpi_board .cap{font-family:'Instrument Serif',serif;font-size:12.5px;color:#7a7166;margin-top:5px}
+    .o_kpi_board .rail{padding:14px 0 10px 34px;display:flex;flex-direction:column;justify-content:space-between}
+    .o_kpi_board .fig{border-bottom:1px solid #e2dacb;padding:9px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+    .o_kpi_board .fig:last-child{border-bottom:none;padding-bottom:0}
+    .o_kpi_board .fig .l{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#7a7166;line-height:1.6}
+    .o_kpi_board .fig .r{text-align:right}
+    .o_kpi_board .fig .v{font-family:'Instrument Serif',serif;font-size:29px;line-height:1;white-space:nowrap}
+    .o_kpi_board .fig .d{font-size:9.5px;letter-spacing:.03em;color:#8b8275;margin-top:2px;white-space:nowrap}
+    .o_kpi_board .cols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;padding-top:14px}
+    .o_kpi_board .col{padding:0 26px;min-width:0;display:flex;flex-direction:column}
+    .o_kpi_board .col:first-child{padding-left:0}
+    .o_kpi_board .col:last-child{padding-right:0}
+    .o_kpi_board .col+.col{border-left:1px solid #d9d1c2}
+    .o_kpi_board .ch{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#171310;font-weight:600;padding-bottom:7px;border-bottom:1px solid #171310;display:flex;justify-content:space-between}
+    .o_kpi_board .ch span{color:#8b8275;letter-spacing:.12em}
+    .o_kpi_board .crow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #e2dacb}
+    .o_kpi_board .crow .n{font-family:'Instrument Serif',serif;font-size:14px;color:#a89c8c;width:20px;flex:0 0 20px}
+    .o_kpi_board .crow .nm{flex:1;font-size:13px;color:#171310}
+    .o_kpi_board .crow .o{font-size:8.5px;color:#8b8275;letter-spacing:.12em;text-transform:uppercase;margin-left:6px}
+    .o_kpi_board .crow .amt{font-family:'Instrument Serif',serif;font-size:16.5px}
+    .o_kpi_board .arow{padding:7px 0;border-bottom:1px solid #e2dacb}
+    .o_kpi_board .arow .t{display:flex;justify-content:space-between;font-size:11px;color:#4a433a;align-items:baseline}
+    .o_kpi_board .arow .t b{font-family:'Instrument Serif',serif;font-size:16.5px;font-weight:400;color:#171310}
+    .o_kpi_board .arow .bar{height:3px;background:#e7e0d1;margin-top:4px}
+    .o_kpi_board .arow .bar i{display:block;height:3px;background:#8c2f1f}
+    .o_kpi_board .arow .bar i.soft{background:#c19a86}
+    .o_kpi_board .arow.total{border-bottom:none;border-top:1px solid #171310;margin-top:4px;padding-top:6px}
+    .o_kpi_board .arow.total .t{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#7a7166}
+    .o_kpi_board .arow.total .t b{font-size:19px}
+    .o_kpi_board .rline{display:flex;justify-content:space-between;align-items:baseline;margin-top:9px;font-size:11px;color:#4a433a;letter-spacing:.1em;text-transform:uppercase}
+    .o_kpi_board .rline b{font-family:'Instrument Serif',serif;font-size:18px;font-weight:400;color:#171310;text-transform:none;letter-spacing:0}
+    .o_kpi_board .rbar{height:15px;background:#e7e0d1;margin-top:5px}
+    .o_kpi_board .rbar i{display:block;height:15px;background:#171310}
+    .o_kpi_board .rbar i.exp{background:#c9b7a4}
+    .o_kpi_board .cline{display:flex;justify-content:space-between;align-items:baseline;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#7a7166;padding:4px 0;border-bottom:1px solid #e7e0d1}
+    .o_kpi_board .cline b{font-family:'Instrument Serif',serif;font-size:14px;font-weight:400;color:#171310;letter-spacing:0;text-transform:none}
+    .o_kpi_board .margin{margin-top:auto;border-top:1px solid #171310;padding-top:8px;display:flex;justify-content:space-between;align-items:baseline}
+    .o_kpi_board .margin .ml{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#7a7166;line-height:1.7}
+    .o_kpi_board .margin .mv{font-family:'Instrument Serif',serif;font-size:30px;line-height:1}
+    .o_kpi_board .footer{flex:0 0 auto;border-top:1px solid #d9d1c2;margin-top:8px;padding-top:7px;display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:#8b8275}
+
+/* ---- module overrides, last so they win ---- */
+
+.o_kpi_board {
+    height: 100%;
+    min-height: 100%;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    background: #f7f3ea;
+    color: #171310;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    text-align: start;
+}
+
+.o_kpi_board, .o_kpi_board * { box-sizing: border-box; }
+.o_kpi_board * { margin: 0; padding: 0; }
+
+/* Odoo's own stylesheet colours h1 globally, and that beats inheritance, so
+   the masthead came out near-white on the paper. Every figure that was
+   relying on an inherited colour now states it. Elements that are meant to be
+   grey (labels, captions, the total row label) keep their own colour and are
+   deliberately left out. */
+.o_kpi_board .big,
+.o_kpi_board .fig .v,
+.o_kpi_board .crow .amt,
+.o_kpi_board .margin .mv,
+.o_kpi_board .kb-total-value { color: #171310; }
+
+/* the one element Odoo treats as a heading: say it twice over */
+.o_kpi_board .mast h1 { color: #171310 !important; }
+
+/* the page body: fills the content area and scrolls with it */
+.o_kpi_board .stage {
+    flex: 1 0 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+.o_kpi_board .cols { min-height: 300px; }
+.o_kpi_board .kb-busy { opacity: .55; transition: opacity .15s ease; }
+
+/* period switcher + print/export */
+.o_kpi_board .cp .seg button,
+.o_kpi_board .cp .kb-plain {
+    font-family: inherit;
+    font-size: 9.5px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    background: none;
+    border: 0;
+    color: #7a7166;
+    cursor: pointer;
+    padding: 4px 10px;
+}
+.o_kpi_board .cp .seg button:hover,
+.o_kpi_board .cp .kb-plain:hover { color: #171310; }
+.o_kpi_board .cp .seg button.on { background: #171310; color: #f7f3ea; }
+.o_kpi_board .cp .seg button:disabled { cursor: default; opacity: .55; }
+.o_kpi_board .cp .seg button:focus-visible,
+.o_kpi_board .cp .kb-plain:focus-visible { outline: 1px solid #171310; outline-offset: 1px; }
+.o_kpi_board .kb-slash { color: #c3b9a8; }
+.o_kpi_board .kb-arabic {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #4a433a;
+}
+
+/* comparison chips */
+.o_kpi_board .up { color: #2f6b3d; font-weight: 600; }
+.o_kpi_board .down { color: #8c2f1f; font-weight: 600; }
+.o_kpi_board .flat { color: #8b8275; }
+
+/* table helpers that were inline styles in the design */
+.o_kpi_board .kb-norule { border-bottom: none; }
+.o_kpi_board .crow.kb-total {
+    border-top: 1px solid #171310;
+    border-bottom: none;
+    padding-top: 7px;
+}
+.o_kpi_board .crow .kb-total-label {
+    font-size: 8.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #7a7166;
+}
+.o_kpi_board .kb-total-value { font-size: 19px; }
+.o_kpi_board .kb-sub {
+    margin-top: 12px;
+    border-top: 1px solid #e2dacb;
+    padding-top: 4px;
+}
+.o_kpi_board .kb-sub .cline:last-child { border-bottom: none; }
+
+/* loading / error states */
+.o_kpi_board .kb-state {
+    padding: 60px 40px;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #7a7166;
+}
+.o_kpi_board .kb-error b { display: block; color: #8c2f1f; margin-bottom: 8px; }
+.o_kpi_board .kb-error span {
+    letter-spacing: .02em;
+    text-transform: none;
+    font-size: 12.5px;
+    color: #4a433a;
+}
+
+/* right-to-left: the statement reads the other way round */
+[dir="rtl"] .o_kpi_board .mast .r { text-align: left; }
+[dir="rtl"] .o_kpi_board .fig .r { text-align: left; }
+[dir="rtl"] .o_kpi_board .leadmain { border-right: none; border-left: 1px solid #d9d1c2; padding-right: 0; padding-left: 34px; }
+[dir="rtl"] .o_kpi_board .rail { padding-left: 0; padding-right: 34px; }
+[dir="rtl"] .o_kpi_board .col + .col { border-left: none; border-right: 1px solid #d9d1c2; }
+[dir="rtl"] .o_kpi_board .col:first-child { padding-right: 0; }
+[dir="rtl"] .o_kpi_board .col:last-child { padding-left: 0; }
+
+/* narrower screens: stack instead of squeezing */
+@media (max-width: 1100px) {
+    .o_kpi_board .lead { grid-template-columns: 1fr; }
+    .o_kpi_board .leadmain { border-right: none; padding-right: 0; }
+    .o_kpi_board .rail { padding-left: 0; }
+    .o_kpi_board .cols { grid-template-columns: 1fr; }
+    .o_kpi_board .col { padding: 0; }
+    .o_kpi_board .col + .col {
+        border-left: none;
+        border-top: 1px solid #d9d1c2;
+        margin-top: 14px;
+        padding-top: 14px;
+    }
+    .o_kpi_board .big { font-size: 64px; }
+    .o_kpi_board .big .cur { vertical-align: 16px; }
+    .o_kpi_board .stage { padding: 16px 20px 12px; }
+    .o_kpi_board .cp { padding: 0 20px; }
+}
+
+/* printing: drop Odoo's chrome, keep the statement */
+@media print {
+    .o_main_navbar, .o_control_panel, .o_kpi_board .cp { display: none !important; }
+    .o_kpi_board {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: #fff !important;
+    }
+    .o_kpi_board .stage { padding: 0 !important; }
+}
